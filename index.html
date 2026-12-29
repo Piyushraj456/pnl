@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P&amp;L Journal</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f6f8;--c:#fff;--t:#17202a;--l:#d9dde3;--g:#0a7f4f;--r:#c23b32}
+@media(prefers-color-scheme:dark){:root{--bg:#11151a;--c:#1b2129;--t:#e8ecf1;--l:#303945;--g:#3ccf8e;--r:#ff7b72}}
+body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--t)}main{max-width:1000px;margin:auto;padding:12px}
+button,input,select{font:inherit;padding:7px;border:1px solid var(--l);border-radius:6px;background:var(--c);color:var(--t)}
+.box{background:var(--c);border:1px solid var(--l);border-radius:8px;padding:12px;margin:10px 0;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.grid .box{margin:0}b.n{display:block;font-size:20px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:6px;border-bottom:1px solid var(--l);text-align:left}
+.g{color:var(--g)}.r{color:var(--r)}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal div{border:1px solid var(--l);border-radius:4px;min-height:48px;padding:3px;font-size:11px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<form id="login" class="box" hidden><h2>Sign in</h2><input name="email" type="email" placeholder="Email" required> <input name="password" type="password" placeholder="Password" required> <button>Sign in</button></form>
+<div id="app" hidden>
+<nav><button data-v="dash">Dashboard</button> <button data-v="trades">Trades</button> <button data-v="cal">Calendar</button> <button id="out">Sign out</button></nav>
+<section id="dash"></section>
+<section id="trades" hidden><form id="f" class="box grid">
+<input name="symbol" placeholder="Stock" required><input name="qty" type="number" min="1" placeholder="Qty" required>
+<select name="side"><option value="">Type: auto</option><option value="long">Long</option><option value="short">Short</option></select>
+<input name="entry" type="number" step="any" placeholder="Entry" required><input name="stoploss" type="number" step="any" placeholder="Stop loss"><input name="target" type="number" step="any" placeholder="Target">
+<label>Entry date<input name="entry_date" type="date" required></label><label>Exit date<input name="exit_date" type="date"></label>
+<input name="exit" type="number" step="any" placeholder="Exit price"><input name="ltp" type="number" step="any" placeholder="Current price (open)">
+<button>Save trade</button><button type="reset">Clear</button></form><div class="box"><table id="list"></table></div></section>
+<section id="cal" hidden></section></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>
